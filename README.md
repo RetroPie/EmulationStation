@@ -241,7 +241,7 @@ All systems must be contained within the <systemList> tag.-->
 		<fullname>Super Nintendo Entertainment System</fullname>
 
 		<!-- The path to start searching for ROMs in. '~' will be expanded to $HOME or %HOMEPATH%, depending on platform.
-		All subdirectories (and non-recursive links) will be included. -->
+		All subdirectories (and non-recursive links) will be included, except those containing a 'noload.txt' (or '.noload.txt') file, which are treated as hidden. -->
 		<path>~/roms/snes</path>
 
 		<!-- A list of extensions to search for, delimited by any of the whitespace characters (", \r\n\t").

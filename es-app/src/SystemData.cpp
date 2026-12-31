@@ -103,6 +103,10 @@ void SystemData::populateFolder(FileData* folder)
 		if(!showHidden && Utils::FileSystem::isHidden(filePath))
 			continue;
 
+		// skip folders containing a "noload.txt" file (or ".noload.txt") as if they were hidden
+		if(!showHidden && (Utils::FileSystem::exists(filePath + "/noload.txt") || Utils::FileSystem::exists(filePath + "/.noload.txt")))
+			continue;
+
 		//this is a little complicated because we allow a list of extensions to be defined (delimited with a space)
 		//we first get the extension of the file itself:
 		extension = Utils::FileSystem::getExtension(filePath);
